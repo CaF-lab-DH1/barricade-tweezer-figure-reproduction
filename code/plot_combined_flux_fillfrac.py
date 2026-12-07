@@ -16,6 +16,13 @@ ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_DATA = ROOT / "data" / "simulation_flux_results.csv"
 DEFAULT_OUTPUT = ROOT / "outputs" / "combined_flux_fillfrac_final.pdf"
 
+errorbar_style = {
+    "ecolor": "0.45",
+    "elinewidth": 0.8,
+    "capsize": 4,
+    "capthick": 0.8,
+    "barsabove": False,
+}
 
 def load_data(path: Path):
     grouped = {}
@@ -80,8 +87,18 @@ def filling_error(flux, error, cycles, initial_loading, cycle_time_ms):
 
 def finite_errorbar(axis, x, y, yerr, marker, **kwargs):
     valid = np.isfinite(x) & np.isfinite(y) & np.isfinite(yerr)
-    axis.errorbar(x[valid], y[valid], yerr=yerr[valid], fmt=marker, **kwargs)
 
+    kwargs.setdefault("capsize", 3)
+    kwargs.setdefault("capthick", 0.8)
+    kwargs.setdefault("elinewidth", 0.8)
+
+    axis.errorbar(
+        x[valid],
+        y[valid],
+        yerr=yerr[valid],
+        fmt=marker,
+        **kwargs,
+    )
 
 def make_plot(data_path: Path, output_path: Path):
     plt.rcParams.update({
@@ -112,7 +129,14 @@ def make_plot(data_path: Path, output_path: Path):
     teal = "#328A8E"
 
     rb_x = np.linspace(rb[0].min(), rb[0].max(), 400)
-    ax_a.errorbar(rb[0], rb[1], yerr=rb[2], fmt="o", color=teal, ecolor="gray")
+    ax_a.errorbar(
+    rb[0],
+    rb[1],
+    yerr=rb[2],
+    fmt="o",
+    color=teal,
+    **errorbar_style,
+)
     ax_a.plot(rb_x, rb_fit[0] * suppression(rb_x, rb_fit[1]), "--", color="black")
     ax_a.set(yscale="log", ylim=(0.1, 100), ylabel=r"Flux (s$^{-1}$)")
     ax_a.set_title(r"$^{87}$Rb")
@@ -123,11 +147,11 @@ def make_plot(data_path: Path, output_path: Path):
             continue
         finite_errorbar(
             ax_b, *values, next(markers), color="0.70", alpha=0.35,
-            ecolor="0.80", capsize=3,
+            ecolor="0.80", capsize=3,capthick=0.8,
         )
     finite_errorbar(
         ax_b, *worst, "X", color="#8E5732", alpha=0.95,
-        ecolor="lightgray", capsize=3,
+        ecolor="lightgray", capsize=3,capthick=0.8,
     )
     finite_errorbar(
         ax_b, *best, "8", color="#57328E", alpha=0.95,
@@ -141,8 +165,8 @@ def make_plot(data_path: Path, output_path: Path):
     ax_b.set_title("CaF")
 
     rb_fill = filling_fraction(rb[1], 4, 0.5, 75.0)
-    rb_fill_error = filling_error(rb[1], rb[2], 4, 0.5, 75.0)
-    ax_c.errorbar(rb[0], rb_fill, yerr=rb_fill_error, fmt="o", color=teal, ecolor="gray")
+    rb_fill_error = filling_error(rb[1], rb[2], 4, 0.5, 75.0,)
+    ax_c.errorbar(rb[0], rb_fill, yerr=rb_fill_error, fmt="o", color=teal,**errorbar_style)
     ax_c.plot(
         rb_x,
         filling_fraction(rb_fit[0] * suppression(rb_x, rb_fit[1]), 4, 0.5, 75.0),
