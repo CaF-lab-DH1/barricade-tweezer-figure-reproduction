@@ -45,12 +45,7 @@ def angular_barrier(
     potential_xz_mK: np.ndarray,
     number_of_bins: int = 181,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Return max_r U(r, theta) from the axial potential slice.
-
-    This follows the convention used in the original paper script: theta is
-    obtained with arctan2(z, x), so theta=0 is the positive radial direction
-    and theta=pi/2 is the positive axial direction.
-    """
+    """Return max_r U(r, theta) from the axial potential slice."""
     radial_um, axial_um = np.meshgrid(
         coordinate_um, coordinate_um, indexing="ij"
     )
@@ -283,7 +278,6 @@ def make_figure(data_path: Path, output_stem: Path) -> None:
         va="top",
     )
 
-    # Preserve state and power metadata without covering the paper panel.
     metadata = []
     if state:
         metadata.append(f"CaF {state}")
