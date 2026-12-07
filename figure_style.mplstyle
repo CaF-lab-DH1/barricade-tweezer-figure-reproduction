@@ -1,0 +1,39 @@
+figure.figsize : 3.5, 3
+
+xtick.direction : in
+xtick.major.size : 3
+xtick.major.width : 0.5
+xtick.minor.size : 1.5
+xtick.minor.width : 0.5
+xtick.minor.visible : False
+xtick.top : False
+
+ytick.direction : in
+ytick.major.size : 3
+ytick.major.width : 0.5
+ytick.minor.size : 1.5
+ytick.minor.width : 0.5
+ytick.minor.visible : False
+ytick.right : False
+
+legend.frameon : False
+text.usetex : False
+font.family : DejaVu Sans
+font.sans-serif : DejaVu Sans
+mathtext.fontset : dejavusans
+axes.formatter.use_mathtext : True
+axes.formatter.useoffset : False
+svg.fonttype : none
+
+axes.labelsize : 8
+xtick.labelsize : 8
+ytick.labelsize : 8
+legend.fontsize : 8
+font.size : 8
+
+axes.linewidth : 0.5
+grid.linewidth : 0.5
+lines.linewidth : 1.0
+lines.markersize : 4
+errorbar.capsize : 0
+
